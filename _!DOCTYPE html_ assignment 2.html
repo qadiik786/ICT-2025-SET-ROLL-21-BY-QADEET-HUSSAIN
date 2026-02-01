@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Assignment 2 - Forms</title>
+
+<style>
+  /* overall page style */
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+  }
+
+  /* container for both forms */
+  .forms-container {
+    display: flex;
+    flex-wrap: wrap;          /* lets them wrap on smaller screens */
+    gap: 20px;                /* space between forms */
+    justify-content: center;
+  }
+
+  /* common form card style */
+  .form-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 24px;
+    flex: 1 1 400px;          /* grow, shrink, base width 400px */
+    max-width: 480px;
+    box-sizing: border-box;
+  }
+
+  /* headings inside forms */
+  .form-card h2 {
+    margin-top: 0;
+    color: #34495e;
+    margin-bottom: 16px;
+  }
+
+  /* label and input layout */
+  .form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group label {
+    margin-bottom: 6px;
+    color: #555;
+    font-size: 14px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid #ccd6dd;
+    border-radius: 8px;
+    font-size: 14px;
+    resize: vertical; /* for textarea */
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: #5dade2;
+    outline: none;
+    box-shadow: 0 0 4px rgba(93, 173, 226, 0.4);
+  }
+
+  /* checkbox row */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* submit button */
+  .form-card button[type="submit"] {
+    background: #5dade2;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .form-card button[type="submit"]:hover {
+    background: #3498db;
+  }
+
+  /* small-screen adjustment: stack forms */
+  @media (max-width: 880px) {
+    .form-card {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <h1>Registration & Contact</h1>
+
+  <div class="forms-container">
+    <!-- Registration form -->
+    <form class="form-card" action="#" method="post">
+      <h2>Registration Form</h2>
+
+      <div class="form-group">
+        <label for="reg-fullname">Full Name</label>
+        <input type="text" id="reg-fullname" name="fullname" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" name="password" required>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="reg-terms" name="terms" required>
+        <label for="reg-terms">I agree to the terms and conditions</label>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Contact form -->
+    <form class="form-card" action="#" method="post">
+      <h2>Contact Form</h2>
+
+      <div class="form-group">
+        <label for="con-name">Name</label>
+        <input type="text" id="con-name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="con-email">Email</label>
+        <input type="email" id="con-email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="con-message">Message</label>
+        <textarea id="con-message" name="message" rows="5" required></textarea>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
